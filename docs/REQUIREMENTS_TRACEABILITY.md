@@ -110,7 +110,7 @@ and `terraform test` (3 passed, mocked AWS provider).
 | Safe reruns | Idempotency by `VersionId`, content-hash upserts | Lambda e2e test (second invoke "skipped"), upsert test | ✅ |
 | Working endpoint / app URL "where appropriate" | The slice is event-driven (no endpoint); `Dockerfile` ready for App Runner / Cloud Run | No public URL: App Runner is not free; Streamlit Community Cloud would be free once the repo is on GitHub | ⚠️ |
 | Deployment instructions | `docs/DEPLOY_CHECKLIST.md`, `infra/terraform/README.md`, `cloud/aws/README.md` | Commands dry-run with `make -n`; scripts pass `bash -n` + shellcheck | ✅ |
-| Logs or screenshots as evidence | `cloud/aws/evidence/` (written only by the scripts), `docs/screenshots/aws_*.png` | Live-run files in [`cloud/aws/evidence/`](../cloud/aws/evidence/README.md): apply output, state list, Lambda output, rejects, S3 listing, CloudWatch logs including the idempotent skip (account ID masked). Console screenshots `docs/screenshots/aws_*.png` to be added | ✅ |
+| Logs or screenshots as evidence | `cloud/aws/evidence/` (written only by the scripts), `docs/screenshots/aws_*.png` | Live-run files in [`cloud/aws/evidence/`](../cloud/aws/evidence/README.md): apply output, state list, Lambda output, rejects, S3 listing, CloudWatch logs including the idempotent skip (account ID masked), plus console screenshots `docs/screenshots/aws_01_s3_output.png` … `aws_05_terraform.png` (S3 output, Lambda with its S3 trigger, CloudWatch log group, IAM role, Terraform apply + state) | ✅ |
 | Teardown / cleanup guide | `make tf-destroy`, `teardown.sh`, tag-based check in the checklist §7 | `force_destroy` asserted in `terraform test`. The slice stays up until the review (about USD 0 per month), then `make tf-destroy` and the tag-based check run | ✅ (destroy after the review) |
 | CI/CD (asked for in phase 2) | `.github/workflows/ci.yml`, `deploy.yml`, `github_oidc.tf.example`, `.pre-commit-config.yaml` | actionlint clean; all 7 pre-commit hooks pass (in a throwaway git copy); OIDC example passes validate, tflint, checkov. `ci.yml` green on GitHub on the first run ([run](https://github.com/Harshitraiii2005/recobee-movie-intelligence/actions/runs/46709736673): ruff, pipeline, 10 tests, terraform fmt/validate/test, tflint, checkov 56/0, Docker build + health check). `deploy.yml` not run (needs remote state + OIDC role) | ✅ |
 
@@ -169,7 +169,7 @@ and `terraform test` (3 passed, mocked AWS provider).
 ## Gaps I could not close
 
 1. ~~Live AWS deployment and evidence~~: closed on 1 Dec 2026 in ap-southeast-2 (the account's home region; see Part G). Still to do after
-   the review: `make tf-destroy` and the teardown check. Console screenshots are still to be added.
+   the review: `make tf-destroy` and the teardown check.
 2. ~~MongoDB on a real server~~: closed on 1 Dec 2026 with Atlas M0 (see Part B).
 3. ~~CI has never run on GitHub~~: closed on 1 Dec 2026, the first run passed ([run](https://github.com/Harshitraiii2005/recobee-movie-intelligence/actions/runs/46709736673)).
 4. **The Docker image was not built locally** (Docker daemon not running). CI builds it and the health check passes on GitHub. LocalStack was skipped because it needs Docker.

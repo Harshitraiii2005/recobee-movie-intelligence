@@ -214,7 +214,7 @@ against the base ranking, and at least 9 of the top 10 stay in the top 10); see 
 **Deployment status:** ✅ deployed and tested live on 1 Dec 2026 in Sydney (`ap-southeast-2`) with `make tf-apply` and `make tf-test`.
 An upload to `raw/` triggered the Lambda, which wrote `processed/` (41 clean rows, with lineage including the input `VersionId`) and
 `rejects/` (3 reasons) in about 3 s. Re-sending the same event returned `skipped`. Evidence: [`cloud/aws/evidence/`](cloud/aws/evidence/README.md)
-(account ID masked). Two account constraints shaped the run. The new account only permits its project home region, Sydney (every other
+(account ID masked) and console screenshots `docs/screenshots/aws_01…05_*.png`. Two account constraints shaped the run. The new account only permits its project home region, Sydney (every other
 region is refused by an AWS-managed service control policy). Its Lambda concurrency limit of 5 allows no reservation, so the live run uses
 `reserved_concurrency = -1`. The slice stays up until the review (about USD 0 per month) and is then removed with `make tf-destroy` and the
 teardown check.

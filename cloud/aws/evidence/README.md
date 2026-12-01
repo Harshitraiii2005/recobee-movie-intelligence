@@ -11,6 +11,9 @@ region, Sydney (`ap-southeast-2`); every other region returns "explicit deny in 
 **Reserved concurrency.** The account's total Lambda concurrency limit is 5, and AWS keeps all 5 unreserved, so this deployment runs with
 `reserved_concurrency = -1` (the first apply failed on `PutFunctionConcurrency` exactly as `infra/terraform/README.md` describes).
 
+Console screenshots of the same run are in [`docs/screenshots/`](../../../docs/screenshots/) (`aws_01` S3 output, `aws_02` Lambda and its
+S3 trigger, `aws_03` CloudWatch log group, `aws_04` IAM role with the least-privilege inline policy, `aws_05` Terraform apply and state).
+
 | File | What it shows |
 |---|---|
 | `terraform_apply.txt` | The second, successful apply: `Resources: 5 added, 0 changed, 1 destroyed`, published Lambda version 2. The first apply (not saved: `tee` overwrites) created the other 13 resources and then stopped on the reserved-concurrency error, leaving the function marked tainted; the second apply, with `-1`, replaced it and added the trigger, the permission, the retry config and the Errors alarm. |
