@@ -1,0 +1,236 @@
+{
+ "target": "hit = gross >= 2.0 x budget",
+ "prediction_point": "theatrical release date",
+ "n": 229,
+ "class_balance": {
+  "hit": 71,
+  "not_hit": 158
+ },
+ "temporal_split": {
+  "train_2014": 162,
+  "test_2015": 67
+ },
+ "inputs": [
+  "log_views",
+  "log_likes",
+  "log_comments",
+  "engagement_rate",
+  "like_ratio",
+  "comments_per_1k_views",
+  "log_followers",
+  "log_budget",
+  "log_screens",
+  "is_sequel",
+  "is_holiday_release",
+  "star_power",
+  "star_prior_rating",
+  "release_month_sin",
+  "release_month_cos",
+  "has_metadata",
+  "primary_genre"
+ ],
+ "excluded_for_leakage": [
+  "gross",
+  "roi",
+  "hit",
+  "imdb_rating",
+  "num_votes",
+  "vote_average",
+  "popularity",
+  "sentiment",
+  "buzz_rank"
+ ],
+ "results": {
+  "majority_baseline": {
+   "temporal_holdout_2015": {
+    "roc_auc": 0.5,
+    "pr_auc": 0.343,
+    "f1": 0.0,
+    "balanced_accuracy": 0.5,
+    "brier": 0.228
+   },
+   "cv5_out_of_fold": {
+    "roc_auc": 0.491,
+    "pr_auc": 0.306,
+    "f1": 0.0,
+    "balanced_accuracy": 0.5,
+    "brier": 0.214
+   }
+  },
+  "buzz_score_only_logreg": {
+   "temporal_holdout_2015": {
+    "roc_auc": 0.503,
+    "pr_auc": 0.372,
+    "f1": 0.457,
+    "balanced_accuracy": 0.496,
+    "brier": 0.271
+   },
+   "cv5_out_of_fold": {
+    "roc_auc": 0.562,
+    "pr_auc": 0.373,
+    "f1": 0.457,
+    "balanced_accuracy": 0.571,
+    "brier": 0.248
+   }
+  },
+  "logistic_regression": {
+   "temporal_holdout_2015": {
+    "roc_auc": 0.691,
+    "pr_auc": 0.599,
+    "f1": 0.519,
+    "balanced_accuracy": 0.611,
+    "brier": 0.24
+   },
+   "cv5_out_of_fold": {
+    "roc_auc": 0.749,
+    "pr_auc": 0.56,
+    "f1": 0.571,
+    "balanced_accuracy": 0.686,
+    "brier": 0.196
+   }
+  },
+  "random_forest": {
+   "temporal_holdout_2015": {
+    "roc_auc": 0.715,
+    "pr_auc": 0.588,
+    "f1": 0.6,
+    "balanced_accuracy": 0.69,
+    "brier": 0.204
+   },
+   "cv5_out_of_fold": {
+    "roc_auc": 0.767,
+    "pr_auc": 0.56,
+    "f1": 0.583,
+    "balanced_accuracy": 0.7,
+    "brier": 0.183
+   }
+  }
+ },
+ "selected_model": "random_forest",
+ "permutation_importance_holdout": [
+  {
+   "feature": "log_budget",
+   "importance": 0.1235,
+   "std": 0.0452
+  },
+  {
+   "feature": "star_power",
+   "importance": 0.028,
+   "std": 0.0265
+  },
+  {
+   "feature": "comments_per_1k_views",
+   "importance": 0.0043,
+   "std": 0.0079
+  },
+  {
+   "feature": "log_views",
+   "importance": 0.0037,
+   "std": 0.0048
+  },
+  {
+   "feature": "log_likes",
+   "importance": 0.003,
+   "std": 0.0074
+  },
+  {
+   "feature": "is_holiday_release",
+   "importance": 0.002,
+   "std": 0.0025
+  },
+  {
+   "feature": "log_screens",
+   "importance": 0.0015,
+   "std": 0.0074
+  },
+  {
+   "feature": "release_month_sin",
+   "importance": 0.0007,
+   "std": 0.0044
+  },
+  {
+   "feature": "has_metadata",
+   "importance": 0.0005,
+   "std": 0.0036
+  },
+  {
+   "feature": "buzz_score",
+   "importance": 0.0,
+   "std": 0.0
+  },
+  {
+   "feature": "primary_genre",
+   "importance": -0.0009,
+   "std": 0.0061
+  },
+  {
+   "feature": "is_sequel",
+   "importance": -0.0013,
+   "std": 0.0017
+  },
+  {
+   "feature": "release_month_cos",
+   "importance": -0.0017,
+   "std": 0.0053
+  },
+  {
+   "feature": "log_comments",
+   "importance": -0.0034,
+   "std": 0.0075
+  },
+  {
+   "feature": "star_prior_rating",
+   "importance": -0.0049,
+   "std": 0.0079
+  },
+  {
+   "feature": "like_ratio",
+   "importance": -0.0059,
+   "std": 0.004
+  },
+  {
+   "feature": "log_followers",
+   "importance": -0.0094,
+   "std": 0.0069
+  },
+  {
+   "feature": "engagement_rate",
+   "importance": -0.016,
+   "std": 0.0142
+  }
+ ],
+ "logreg_coefficients": {
+  "log_budget": -1.22,
+  "missingindicator_log_screens": -0.513,
+  "star_power": -0.492,
+  "primary_genre_Action": -0.355,
+  "log_views": -0.304,
+  "primary_genre_Thriller": -0.244,
+  "primary_genre_Science Fiction": -0.226,
+  "release_month_sin": -0.218,
+  "primary_genre_Crime": -0.18,
+  "missingindicator_is_holiday_release": -0.121,
+  "missingindicator_release_month_sin": -0.121,
+  "missingindicator_release_month_cos": -0.121,
+  "missingindicator_star_power": -0.121,
+  "missingindicator_star_prior_rating": -0.06,
+  "log_comments": -0.019,
+  "engagement_rate": -0.016,
+  "star_prior_rating": -0.014,
+  "like_ratio": 0.011,
+  "release_month_cos": 0.035,
+  "is_holiday_release": 0.067,
+  "primary_genre_Adventure": 0.078,
+  "primary_genre_Horror": 0.082,
+  "primary_genre_Comedy": 0.096,
+  "missingindicator_log_followers": 0.108,
+  "has_metadata": 0.121,
+  "comments_per_1k_views": 0.15,
+  "is_sequel": 0.231,
+  "primary_genre_Drama": 0.289,
+  "log_followers": 0.337,
+  "primary_genre_Other/unknown": 0.451,
+  "log_likes": 0.546,
+  "log_screens": 0.666
+ }
+}

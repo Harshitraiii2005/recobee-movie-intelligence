@@ -1,0 +1,18 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+cloud/aws/build/
+# Terraform: provider cache, state (may contain resource details), local vars, build output.
+# .terraform.lock.hcl IS committed so everyone gets the same provider versions.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+tfplan
+infra/terraform/build/
+.DS_Store

@@ -1,0 +1,15 @@
+# Keep the image small and free of secrets: only what the Dockerfile COPYs is needed.
+.env
+.venv/
+.git/
+**/__pycache__/
+**/.terraform/
+*.tfstate*
+*.zip
+data/raw/
+data/rejects/
+infra/
+cloud/
+notebooks/
+docs/
+tests/

@@ -1,0 +1,62 @@
+{
+ "method": "each buzz weight moved by +-0.05, Spearman rank correlation with the base ranking over all titles",
+ "base_weights": {
+  "views": 0.35,
+  "likes": 0.25,
+  "comments": 0.2,
+  "followers": 0.2
+ },
+ "n_titles": 231,
+ "min_spearman": 0.9987,
+ "min_top10_overlap": 9,
+ "runs": [
+  {
+   "weight": "views",
+   "delta": -0.05,
+   "spearman_vs_base": 0.9997,
+   "top10_overlap": 9
+  },
+  {
+   "weight": "views",
+   "delta": 0.05,
+   "spearman_vs_base": 0.9998,
+   "top10_overlap": 10
+  },
+  {
+   "weight": "likes",
+   "delta": -0.05,
+   "spearman_vs_base": 0.9997,
+   "top10_overlap": 9
+  },
+  {
+   "weight": "likes",
+   "delta": 0.05,
+   "spearman_vs_base": 0.9998,
+   "top10_overlap": 9
+  },
+  {
+   "weight": "comments",
+   "delta": -0.05,
+   "spearman_vs_base": 0.9996,
+   "top10_overlap": 9
+  },
+  {
+   "weight": "comments",
+   "delta": 0.05,
+   "spearman_vs_base": 0.9997,
+   "top10_overlap": 10
+  },
+  {
+   "weight": "followers",
+   "delta": -0.05,
+   "spearman_vs_base": 0.9987,
+   "top10_overlap": 9
+  },
+  {
+   "weight": "followers",
+   "delta": 0.05,
+   "spearman_vs_base": 0.9987,
+   "top10_overlap": 9
+  }
+ ]
+}

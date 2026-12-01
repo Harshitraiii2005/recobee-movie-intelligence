@@ -1,0 +1,14 @@
+{
+  "versions": [
+    {
+      "file": "tmdb_movies_2026-12-01_1e0584a8.csv",
+      "sha256": "1e0584a8dd374120e4ed4f2b81f0d2bd0eb95a554708e4a350d00ed5c46d2825",
+      "bytes": 5698602,
+      "url": "https://raw.githubusercontent.com/missvicki/TMDb-movie-data/master/tmdb_5000_movies.csv",
+      "origin": "https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata",
+      "license": "Derived from the TMDB API (TMDB terms of use; attribution required, non-commercial). This product uses TMDB data but is not endorsed or certified by TMDB.",
+      "accessed_at": "2026-12-01T08:39:06+00:00",
+      "last_checked": "2026-12-01T15:37:15+00:00"
+    }
+  ]
+}

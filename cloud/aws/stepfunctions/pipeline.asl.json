@@ -1,0 +1,58 @@
+{
+  "Comment": "Recobee movie intelligence - production orchestration (designed, NOT deployed in this submission). Daily via EventBridge Scheduler.",
+  "StartAt": "Ingest",
+  "States": {
+    "Ingest": {
+      "Type": "Task", "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {"FunctionName": "recobee-ingest", "Payload": {"run_date.$": "$$.Execution.StartTime", "sources": ["csm", "tmdb", "youtube"]}},
+      "ResultSelector": {"raw_keys.$": "$.Payload.raw_keys", "changed.$": "$.Payload.changed"},
+      "Retry": [{"ErrorEquals": ["Lambda.TooManyRequestsException", "States.Timeout", "SourceUnavailable"], "IntervalSeconds": 30, "MaxAttempts": 3, "BackoffRate": 2.0}],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "Next": "NotifyFailure", "ResultPath": "$.error"}],
+      "Next": "AnythingNew"
+    },
+    "AnythingNew": {"Type": "Choice", "Choices": [{"Variable": "$.changed", "BooleanEquals": false, "Next": "NoChanges"}], "Default": "TransformAndFeatures"},
+    "NoChanges": {"Type": "Succeed"},
+    "TransformAndFeatures": {
+      "Type": "Map", "ItemsPath": "$.raw_keys", "MaxConcurrency": 4,
+      "Iterator": {"StartAt": "Transform", "States": {"Transform": {
+        "Type": "Task", "Resource": "arn:aws:states:::lambda:invoke",
+        "Parameters": {"FunctionName": "recobee-raw-processor", "Payload": {"key.$": "$"}},
+        "Retry": [{"ErrorEquals": ["States.ALL"], "IntervalSeconds": 10, "MaxAttempts": 2, "BackoffRate": 2.0}], "End": true}}},
+      "ResultPath": "$.processed",
+      "Catch": [{"ErrorEquals": ["States.ALL"], "Next": "NotifyFailure", "ResultPath": "$.error"}],
+      "Next": "LoadMongo"
+    },
+    "LoadMongo": {
+      "Type": "Task", "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {"FunctionName": "recobee-mongo-upsert", "Payload": {"processed.$": "$.processed"}},
+      "Retry": [{"ErrorEquals": ["States.ALL"], "IntervalSeconds": 15, "MaxAttempts": 3, "BackoffRate": 2.0}],
+      "ResultPath": null, "Next": "TrainOrScore",
+      "Catch": [{"ErrorEquals": ["States.ALL"], "Next": "NotifyFailure", "ResultPath": "$.error"}]
+    },
+    "TrainOrScore": {
+      "Type": "Task", "Resource": "arn:aws:states:::sagemaker:createProcessingJob.sync",
+      "Comment": "Weekly retrain / daily batch scoring with the scikit-learn container; model.joblib versioned in s3://<bucket>/models/",
+      "Parameters": {
+        "ProcessingJobName.$": "States.Format('recobee-score-{}', $$.Execution.Name)",
+        "RoleArn": "arn:aws:iam::ACCOUNT:role/recobee-sagemaker-role",
+        "AppSpecification": {"ImageUri": "720646828776.dkr.ecr.ap-south-1.amazonaws.com/sagemaker-scikit-learn:1.2-1-cpu-py3", "ContainerEntrypoint": ["python3", "/opt/ml/processing/code/train.py"]},
+        "ProcessingResources": {"ClusterConfig": {"InstanceCount": 1, "InstanceType": "ml.t3.medium", "VolumeSizeInGB": 5}},
+        "StoppingCondition": {"MaxRuntimeInSeconds": 1800}
+      },
+      "ResultPath": null, "Next": "Summarise",
+      "Catch": [{"ErrorEquals": ["States.ALL"], "Next": "NotifyFailure", "ResultPath": "$.error"}]
+    },
+    "Summarise": {
+      "Type": "Task", "Resource": "arn:aws:states:::lambda:invoke",
+      "Comment": "Bedrock summaries only for titles whose metrics hash changed (cache in MongoDB)",
+      "Parameters": {"FunctionName": "recobee-llm-summaries", "Payload": {"only_changed": true}},
+      "Retry": [{"ErrorEquals": ["ThrottlingException"], "IntervalSeconds": 20, "MaxAttempts": 4, "BackoffRate": 2.0}],
+      "ResultPath": null, "Next": "Done",
+      "Catch": [{"ErrorEquals": ["States.ALL"], "Next": "Done", "ResultPath": "$.llm_error", "Comment": "summaries are optional; dashboard falls back to template text"}]
+    },
+    "NotifyFailure": {"Type": "Task", "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {"TopicArn": "arn:aws:sns:ap-south-1:ACCOUNT:recobee-alerts", "Message.$": "States.JsonToString($.error)"}, "Next": "Failed"},
+    "Failed": {"Type": "Fail"},
+    "Done": {"Type": "Succeed"}
+  }
+}

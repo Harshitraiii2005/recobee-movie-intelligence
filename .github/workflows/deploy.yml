@@ -1,0 +1,46 @@
+# Manual deployment of the Terraform slice from GitHub Actions, authenticated with OIDC (no long-lived AWS keys).
+# Optional and NOT used for the submission (the slice is deployed from CloudShell, see docs/DEPLOY_CHECKLIST.md).
+# Prerequisites: (1) infra/terraform/github_oidc.tf.example applied once, (2) the S3 backend in versions.tf
+# enabled, because a CI runner has no local state, (3) repository variable AWS_DEPLOY_ROLE_ARN set to its output.
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "plan only, or plan and apply"
+        type: choice
+        options: [plan, apply]
+        default: plan
+
+permissions:
+  id-token: write # lets the job request a GitHub OIDC token, exchanged for short-lived AWS credentials
+  contents: read
+
+concurrency: deploy # never two applies at the same time
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    environment: aws # add required reviewers to this environment for a manual approval gate
+    defaults:
+      run:
+        working-directory: infra/terraform
+    env:
+      TF_VAR_alert_email: ${{ vars.ALERT_EMAIL }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Refuse to run with local state
+        run: |
+          grep -Eq '^[[:space:]]*backend "s3"' versions.tf || { echo "::error::Enable the S3 backend in versions.tf first: a CI runner has no local state."; exit 1; }
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-1
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.2"
+      - run: terraform init -input=false
+      - run: terraform plan -input=false -out=tfplan
+      - if: inputs.action == 'apply'
+        run: terraform apply -input=false tfplan

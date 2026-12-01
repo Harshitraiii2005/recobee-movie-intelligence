@@ -1,0 +1,14 @@
+{
+  "versions": [
+    {
+      "file": "tmdb_credits_2026-12-01_9d005059.csv",
+      "sha256": "9d0050599ff88d40366c4841204b1489862bca346bfa46c20b05a65d14508435",
+      "bytes": 40044293,
+      "url": "https://raw.githubusercontent.com/missvicki/TMDb-movie-data/master/tmdb_5000_credits.csv",
+      "origin": "https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata",
+      "license": "Same as tmdb_movies.",
+      "accessed_at": "2026-12-01T08:39:06+00:00",
+      "last_checked": "2026-12-01T15:37:18+00:00"
+    }
+  ]
+}

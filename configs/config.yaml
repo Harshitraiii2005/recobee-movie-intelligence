@@ -1,0 +1,84 @@
+# Central configuration. Anything secret (API keys, Mongo URI, AWS profile) comes from environment
+# variables (see .env.example) and is never committed.
+project: recobee-movie-intelligence
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  rejects_dir: data/rejects
+  reports_dir: reports
+  models_dir: models
+  lambda_dir: cloud/aws/lambda_processor   # pipeline writes buzz_reference.json here for the Lambda zip
+
+# Public, permitted sources (no scraping). Each is a static file mirrored on GitHub; the
+# ingestion step records URL, access timestamp and SHA-256 in a manifest for lineage.
+sources:
+  csm:
+    name: "CSM (Conventional and Social Media Movies) Dataset 2014 and 2015"
+    url: "https://raw.githubusercontent.com/daviddwlee84/MachineLearningPractice/master/Datasets/2014-and-2015-CSM-dataset.csv"
+    origin: "https://archive.ics.uci.edu/dataset/424"
+    license: "CC BY 4.0 (UCI Machine Learning Repository). Ahmed, M. et al. (2015)."
+    provides: [movie_name, year, imdb_rating, genre_code, gross, budget, screens, sequel, sentiment, trailer_views, trailer_likes, trailer_dislikes, trailer_comments, social_followers]
+  tmdb_movies:
+    name: "TMDB 5000 Movie Dataset - movies"
+    url: "https://raw.githubusercontent.com/missvicki/TMDb-movie-data/master/tmdb_5000_movies.csv"
+    origin: "https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata"
+    license: "Derived from the TMDB API (TMDB terms of use; attribution required, non-commercial). This product uses TMDB data but is not endorsed or certified by TMDB."
+    provides: [tmdb_id, title, release_date, genres, original_language, vote_count, vote_average, popularity]
+  tmdb_credits:
+    name: "TMDB 5000 Movie Dataset - credits"
+    url: "https://raw.githubusercontent.com/missvicki/TMDb-movie-data/master/tmdb_5000_credits.csv"
+    origin: "https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata"
+    license: "Same as tmdb_movies."
+    provides: [cast, director]
+
+ingestion:
+  timeout_seconds: 60
+  retries: 3
+  backoff_seconds: 2
+  # Incremental behaviour: a source is re-downloaded only if its content hash changes; records are
+  # upserted on movie_id, and only rows with updated_at > last watermark are re-processed.
+  watermark_file: data/processed/_watermark.json
+
+validation:
+  min_year: 2010
+  max_year: 2030
+  required_fields: [movie_name, year]
+  non_negative: [trailer_views, trailer_likes, trailer_dislikes, trailer_comments, budget, gross, screens]
+
+matching:
+  year_tolerance: 1   # CSM year vs TMDB release year may differ by festival / limited releases
+
+features:
+  top_cast_n: 3
+  # Holiday release windows (US theatrical calendar, since the films are mostly Hollywood titles).
+  # A release is a holiday release if its date falls in any window (month, day_from, month, day_to).
+  holiday_windows:
+    - {name: "New Year", from: [1, 1], to: [1, 7]}
+    - {name: "Memorial Day weekend", from: [5, 22], to: [5, 31]}
+    - {name: "Independence Day", from: [6, 28], to: [7, 7]}
+    - {name: "Thanksgiving", from: [11, 20], to: [11, 30]}
+    - {name: "Christmas / year end", from: [12, 15], to: [12, 31]}
+  buzz_weights: {views: 0.35, likes: 0.25, comments: 0.20, followers: 0.20}
+
+model:
+  # Prediction point: release day (T0). Only signals available at or before T0 are used as inputs.
+  prediction_point: "theatrical release date"
+  target: hit            # 1 if gross >= hit_roi * budget (a true commercial outcome, not a proxy)
+  hit_roi: 2.0
+  test_size: 0.25
+  random_state: 42
+  cv_folds: 5
+  # Columns that would leak the outcome (only known after release) and must never be inputs.
+  leakage_blocklist: [gross, roi, hit, imdb_rating, num_votes, vote_average, popularity, sentiment, buzz_rank]
+
+llm:
+  provider: mock          # mock | bedrock (set LLM_PROVIDER env to override)
+  bedrock_model_id: "anthropic.claude-3-haiku-20240307-v1:0"   # override with BEDROCK_MODEL_ID
+  max_output_tokens: 400
+  temperature: 0.2
+
+mongo:
+  database: recobee
+  raw_collection: movies_raw
+  processed_collection: movie_features

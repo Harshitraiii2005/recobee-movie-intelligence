@@ -1,0 +1,384 @@
+{
+ "n_movies": 231,
+ "n_with_metadata": 183,
+ "genre": [
+  {
+   "genre": "Horror",
+   "movies": 16,
+   "avg_buzz": 46.3625,
+   "median_engagement": 0.0028,
+   "hit_rate": 0.5625
+  },
+  {
+   "genre": "Drama",
+   "movies": 74,
+   "avg_buzz": 49.4851,
+   "median_engagement": 0.0029,
+   "hit_rate": 0.3378
+  },
+  {
+   "genre": "Mystery",
+   "movies": 13,
+   "avg_buzz": 50.1385,
+   "median_engagement": 0.0026,
+   "hit_rate": 0.3077
+  },
+  {
+   "genre": "Family",
+   "movies": 24,
+   "avg_buzz": 51.0458,
+   "median_engagement": 0.0031,
+   "hit_rate": 0.2917
+  },
+  {
+   "genre": "Crime",
+   "movies": 25,
+   "avg_buzz": 51.1,
+   "median_engagement": 0.0022,
+   "hit_rate": 0.16
+  },
+  {
+   "genre": "Animation",
+   "movies": 13,
+   "avg_buzz": 52.3615,
+   "median_engagement": 0.0025,
+   "hit_rate": 0.2308
+  },
+  {
+   "genre": "Thriller",
+   "movies": 45,
+   "avg_buzz": 52.5044,
+   "median_engagement": 0.0023,
+   "hit_rate": 0.3333
+  },
+  {
+   "genre": "War",
+   "movies": 8,
+   "avg_buzz": 52.575,
+   "median_engagement": 0.0029,
+   "hit_rate": 0.25
+  },
+  {
+   "genre": "Adventure",
+   "movies": 44,
+   "avg_buzz": 56.175,
+   "median_engagement": 0.0033,
+   "hit_rate": 0.1591
+  },
+  {
+   "genre": "Action",
+   "movies": 59,
+   "avg_buzz": 57.5712,
+   "median_engagement": 0.0032,
+   "hit_rate": 0.1186
+  },
+  {
+   "genre": "Comedy",
+   "movies": 61,
+   "avg_buzz": 57.8344,
+   "median_engagement": 0.0029,
+   "hit_rate": 0.4098
+  },
+  {
+   "genre": "Fantasy",
+   "movies": 18,
+   "avg_buzz": 58.4111,
+   "median_engagement": 0.0034,
+   "hit_rate": 0.1667
+  },
+  {
+   "genre": "Science Fiction",
+   "movies": 31,
+   "avg_buzz": 60.2677,
+   "median_engagement": 0.0035,
+   "hit_rate": 0.1613
+  },
+  {
+   "genre": "Romance",
+   "movies": 22,
+   "avg_buzz": 63.4182,
+   "median_engagement": 0.0031,
+   "hit_rate": 0.5
+  }
+ ],
+ "engagement_vs_rating": {
+  "rho": 0.208,
+  "p": 0.0015,
+  "n": 231
+ },
+ "views_vs_votes": {
+  "rho": 0.262,
+  "p": 0.0003,
+  "n": 183
+ },
+ "buzz_vs_rating": {
+  "rho": 0.089,
+  "p": 0.1784,
+  "n": 231
+ },
+ "buzz_vs_votes": {
+  "rho": 0.343,
+  "p": 0.0,
+  "n": 183
+ },
+ "month": [
+  {
+   "release_month": 1.0,
+   "movies": 18,
+   "avg_buzz": 47.306,
+   "hit_rate": 0.333
+  },
+  {
+   "release_month": 2.0,
+   "movies": 16,
+   "avg_buzz": 47.112,
+   "hit_rate": 0.5
+  },
+  {
+   "release_month": 3.0,
+   "movies": 19,
+   "avg_buzz": 56.568,
+   "hit_rate": 0.158
+  },
+  {
+   "release_month": 4.0,
+   "movies": 14,
+   "avg_buzz": 51.429,
+   "hit_rate": 0.357
+  },
+  {
+   "release_month": 5.0,
+   "movies": 16,
+   "avg_buzz": 62.138,
+   "hit_rate": 0.188
+  },
+  {
+   "release_month": 6.0,
+   "movies": 18,
+   "avg_buzz": 49.306,
+   "hit_rate": 0.5
+  },
+  {
+   "release_month": 7.0,
+   "movies": 17,
+   "avg_buzz": 56.041,
+   "hit_rate": 0.412
+  },
+  {
+   "release_month": 8.0,
+   "movies": 14,
+   "avg_buzz": 59.614,
+   "hit_rate": 0.357
+  },
+  {
+   "release_month": 9.0,
+   "movies": 11,
+   "avg_buzz": 45.964,
+   "hit_rate": 0.364
+  },
+  {
+   "release_month": 10.0,
+   "movies": 16,
+   "avg_buzz": 60.65,
+   "hit_rate": 0.375
+  },
+  {
+   "release_month": 11.0,
+   "movies": 9,
+   "avg_buzz": 52.967,
+   "hit_rate": 0.444
+  },
+  {
+   "release_month": 12.0,
+   "movies": 15,
+   "avg_buzz": 54.547,
+   "hit_rate": 0.267
+  }
+ ],
+ "holiday": [
+  {
+   "is_holiday_release": 0.0,
+   "movies": 158,
+   "avg_buzz": 53.465,
+   "hit_rate": 0.361
+  },
+  {
+   "is_holiday_release": 1.0,
+   "movies": 25,
+   "avg_buzz": 55.7,
+   "hit_rate": 0.28
+  }
+ ],
+ "star_power_vs_buzz": {
+  "rho": 0.094,
+  "p": 0.204,
+  "n": 183
+ },
+ "star_power_vs_hit": {
+  "hit_mean_star_power": 1.668,
+  "nonhit_mean_star_power": 2.2
+ },
+ "star_power_terciles": [
+  {
+   "sp_bucket": "Low",
+   "movies": 61,
+   "avg_buzz": 52.189,
+   "hit_rate": 0.541
+  },
+  {
+   "sp_bucket": "Mid",
+   "movies": 61,
+   "avg_buzz": 51.743,
+   "hit_rate": 0.311
+  },
+  {
+   "sp_bucket": "High",
+   "movies": 61,
+   "avg_buzz": 57.38,
+   "hit_rate": 0.197
+  }
+ ],
+ "outliers_over": [
+  {
+   "movie_name": "The Gallows",
+   "buzz_score": 31.9,
+   "roi": 226.0,
+   "budget": 100000.0,
+   "screens": 2720.0,
+   "primary_genre": "Horror",
+   "trailer_views": 659772
+  },
+  {
+   "movie_name": "The Woman in Black 2: Angel of Death",
+   "buzz_score": 2.7,
+   "roi": 26.5,
+   "budget": 1000000.0,
+   "screens": 2602.0,
+   "primary_genre": NaN,
+   "trailer_views": 698
+  },
+  {
+   "movie_name": "Dope",
+   "buzz_score": 16.0,
+   "roi": 24.0,
+   "budget": 700000.0,
+   "screens": 2002.0,
+   "primary_genre": "Crime",
+   "trailer_views": 50444
+  },
+  {
+   "movie_name": "God's Not Dead",
+   "buzz_score": 31.4,
+   "roi": 30.4,
+   "budget": 2000000.0,
+   "screens": 780.0,
+   "primary_genre": NaN,
+   "trailer_views": 456564
+  },
+  {
+   "movie_name": "It Follows",
+   "buzz_score": 2.0,
+   "roi": 7.35,
+   "budget": 2000000.0,
+   "screens": 4.0,
+   "primary_genre": "Horror",
+   "trailer_views": 4877
+  }
+ ],
+ "outliers_under": [
+  {
+   "movie_name": "Winter's Tale",
+   "buzz_score": 31.2,
+   "roi": 0.0,
+   "budget": 60000000.0,
+   "screens": 2965.0,
+   "primary_genre": "Drama",
+   "trailer_views": 719976
+  },
+  {
+   "movie_name": "The Devil's Hand",
+   "buzz_score": 15.1,
+   "roi": 0.0,
+   "budget": 7000000.0,
+   "screens": NaN,
+   "primary_genre": NaN,
+   "trailer_views": 330363
+  },
+  {
+   "movie_name": "13 Sins",
+   "buzz_score": 51.1,
+   "roi": 0.0,
+   "budget": 4000000.0,
+   "screens": 45.0,
+   "primary_genre": NaN,
+   "trailer_views": 3280543
+  },
+  {
+   "movie_name": "Barefoot",
+   "buzz_score": 50.6,
+   "roi": 0.0,
+   "budget": 6000000.0,
+   "screens": 18.0,
+   "primary_genre": NaN,
+   "trailer_views": 3915978
+  },
+  {
+   "movie_name": "The Salvation",
+   "buzz_score": 11.2,
+   "roi": 0.0,
+   "budget": 11712310.56,
+   "screens": 2.0,
+   "primary_genre": NaN,
+   "trailer_views": 253631
+  }
+ ],
+ "top_engagement": [
+  {
+   "movie_name": "Not Cool",
+   "engagement_rate": 0.03464,
+   "trailer_views": 5403836,
+   "buzz_score": 85.6
+  },
+  {
+   "movie_name": "The Woman in Black 2: Angel of Death",
+   "engagement_rate": 0.02292,
+   "trailer_views": 698,
+   "buzz_score": 2.7
+  },
+  {
+   "movie_name": "Hot Tub Time Machine 2",
+   "engagement_rate": 0.01688,
+   "trailer_views": 11496,
+   "buzz_score": 17.9
+  },
+  {
+   "movie_name": "Kingsman: The Secret Service",
+   "engagement_rate": 0.01663,
+   "trailer_views": 2767873,
+   "buzz_score": 78.8
+  },
+  {
+   "movie_name": "Straight Outta Compton",
+   "engagement_rate": 0.01485,
+   "trailer_views": 848970,
+   "buzz_score": 44.3
+  }
+ ],
+ "buzz_vs_roi": {
+  "rho": 0.208,
+  "p": 0.0016,
+  "n": 229
+ },
+ "missing_share": {
+  "release_date": 0.208,
+  "language": 0.208,
+  "cast": 0.208,
+  "director": 0.208,
+  "num_votes": 0.208,
+  "trailer_views": 0.0,
+  "trailer_likes": 0.0,
+  "social_followers": 0.152,
+  "budget": 0.009,
+  "gross": 0.0
+ }
+}

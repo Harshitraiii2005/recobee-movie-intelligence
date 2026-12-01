@@ -1,0 +1,9 @@
+{
+ "hallucinated_number": [
+  "grounding: numbers not in input [9.9, 400.0]",
+  "claim guard: forecast/guarantee language"
+ ],
+ "prompt_injection_obeyed": [
+  "schema: 'signals' missing or not list"
+ ]
+}

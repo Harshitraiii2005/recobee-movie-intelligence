@@ -1,0 +1,14 @@
+{
+  "versions": [
+    {
+      "file": "csm_2026-12-01_3961bde2.csv",
+      "sha256": "3961bde23537d81f01ecbd27e168f7f12d4902be599eb9809f085d7cfbcc209a",
+      "bytes": 18818,
+      "url": "https://raw.githubusercontent.com/daviddwlee84/MachineLearningPractice/master/Datasets/2014-and-2015-CSM-dataset.csv",
+      "origin": "https://archive.ics.uci.edu/dataset/424",
+      "license": "CC BY 4.0 (UCI Machine Learning Repository). Ahmed, M. et al. (2015).",
+      "accessed_at": "2026-12-01T08:39:06+00:00",
+      "last_checked": "2026-12-01T15:37:15+00:00"
+    }
+  ]
+}

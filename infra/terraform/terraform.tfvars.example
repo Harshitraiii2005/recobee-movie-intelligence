@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (git-ignored) and edit. Every value is optional; the defaults match deploy.sh.
+# Accounts created through the new sign-up flow (AWS Builder ID, settings.aws.com -> Projects) only allow their project's
+# home region: every other region fails with "explicit deny in a service control policy". Use that region here.
+region               = "ap-south-1"
+alert_email          = "you@example.com" # AWS emails a confirmation link; click it or no alerts arrive
+enable_budget        = true              # USD 5/month budget, emails at 20% and 80%
+log_retention_days   = 14
+reserved_concurrency = 5 # set -1 if apply fails with "UnreservedConcurrentExecution below its minimum value"

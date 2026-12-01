@@ -1,0 +1,30 @@
+{
+ "checked_at": "2026-12-01T17:38:06+00:00",
+ "backend": "MongoDB 8.0.39-patch-a3d00565977",
+ "host": "cluster0.s6imu40.mongodb.net",
+ "database": "recobee",
+ "counts": {
+  "movies_raw": 231,
+  "movie_features": 231
+ },
+ "indexes": {
+  "movie_features": [
+   "_id_",
+   "buzz_score_-1",
+   "genre_1",
+   "language_1_release_month_1",
+   "release_date_-1",
+   "updated_at_1"
+  ],
+  "movies_raw": [
+   "_id_",
+   "source_1_ingestion_timestamp_-1"
+  ]
+ },
+ "top3_buzz_en": [
+  "Annabelle",
+  "The Fault in Our Stars",
+  "San Andreas"
+ ],
+ "changed_since_last_run_2026-12-01T17:37:46+00:00": 0
+}

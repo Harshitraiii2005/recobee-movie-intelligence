@@ -1,0 +1,4 @@
+# Development and CI tools on top of the runtime requirements (make install-dev).
+-r requirements.txt
+ruff>=0.6           # lint (config in ruff.toml)
+pre-commit>=3.7     # git hooks (config in .pre-commit-config.yaml)

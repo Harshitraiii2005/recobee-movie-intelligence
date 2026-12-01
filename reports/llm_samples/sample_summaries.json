@@ -1,0 +1,176 @@
+[
+ {
+  "input": {
+   "movie_name": "Kingsman: The Secret Service",
+   "release_date": null,
+   "genres": [],
+   "metrics": {
+    "buzz_score": 78.8,
+    "buzz_rank": 38.0,
+    "trailer_views": 2767873.0,
+    "likes_per_1k_views": 16.63,
+    "comments_per_1k_views": 2.51,
+    "star_power": null,
+    "is_holiday_release": null,
+    "model_hit_probability": 0.38
+   },
+   "benchmarks": {
+    "n_titles": 231,
+    "median_buzz": 50.6,
+    "median_likes_per_1k": 2.77,
+    "median_star_power": 2.1
+   },
+   "n_titles_in_dataset": 231
+  },
+  "output": {
+   "headline": "Kingsman: The Secret Service: high early buzz",
+   "summary": "Kingsman: The Secret Service shows high online buzz relative to the 231 titles in this dataset. Trailer engagement and cast signals are summarised below; treat them as indicators for further investigation, not as a performance forecast.",
+   "signals": [
+    "Buzz score 78.8 vs dataset median 50.6 (rank 38 of 231).",
+    "16.63 likes per 1k trailer views, above the median of 2.77.",
+    "2,767,873 trailer views."
+   ],
+   "risks": [
+    "No cast history available (unmatched in TMDB), so star_power is unavailable.",
+    "Model hit probability 0.38 is only a weak signal (small sample; see model report)."
+   ],
+   "confidence": "medium"
+  },
+  "provider": "mock",
+  "checks_passed": true,
+  "problems": []
+ },
+ {
+  "input": {
+   "movie_name": "Annabelle",
+   "release_date": "2014-10-02",
+   "genres": [
+    "Horror"
+   ],
+   "metrics": {
+    "buzz_score": 96.3,
+    "buzz_rank": 1.0,
+    "trailer_views": 19032902.0,
+    "likes_per_1k_views": 2.04,
+    "comments_per_1k_views": 0.23,
+    "star_power": 0.23,
+    "is_holiday_release": 0.0,
+    "model_hit_probability": 0.76
+   },
+   "benchmarks": {
+    "n_titles": 231,
+    "median_buzz": 50.6,
+    "median_likes_per_1k": 2.77,
+    "median_star_power": 2.1
+   },
+   "n_titles_in_dataset": 231
+  },
+  "output": {
+   "headline": "Annabelle: high early buzz",
+   "summary": "Annabelle shows high online buzz relative to the 231 titles in this dataset. Trailer engagement and cast signals are summarised below; treat them as indicators for further investigation, not as a performance forecast.",
+   "signals": [
+    "Buzz score 96.3 vs dataset median 50.6 (rank 1 of 231).",
+    "2.04 likes per 1k trailer views, below the median of 2.77.",
+    "19,032,902 trailer views."
+   ],
+   "risks": [
+    "Cast star_power 0.23 is below the median of 2.1.",
+    "Model hit probability 0.76 is only a weak signal (small sample; see model report)."
+   ],
+   "confidence": "high"
+  },
+  "provider": "mock",
+  "checks_passed": true,
+  "problems": []
+ },
+ {
+  "input": {
+   "movie_name": "Winter's Tale",
+   "release_date": "2014-02-13",
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Mystery",
+    "Romance"
+   ],
+   "metrics": {
+    "buzz_score": 31.2,
+    "buzz_rank": 173.0,
+    "trailer_views": 719976.0,
+    "likes_per_1k_views": 1.82,
+    "comments_per_1k_views": 0.26,
+    "star_power": 2.03,
+    "is_holiday_release": 0.0,
+    "model_hit_probability": 0.34
+   },
+   "benchmarks": {
+    "n_titles": 231,
+    "median_buzz": 50.6,
+    "median_likes_per_1k": 2.77,
+    "median_star_power": 2.1
+   },
+   "n_titles_in_dataset": 231
+  },
+  "output": {
+   "headline": "Winter's Tale: low early buzz",
+   "summary": "Winter's Tale shows low online buzz relative to the 231 titles in this dataset. Trailer engagement and cast signals are summarised below; treat them as indicators for further investigation, not as a performance forecast.",
+   "signals": [
+    "Buzz score 31.2 vs dataset median 50.6 (rank 173 of 231).",
+    "1.82 likes per 1k trailer views, below the median of 2.77.",
+    "719,976 trailer views."
+   ],
+   "risks": [
+    "Cast star_power 2.03 is below the median of 2.1.",
+    "Model hit probability 0.34 is only a weak signal (small sample; see model report)."
+   ],
+   "confidence": "high"
+  },
+  "provider": "mock",
+  "checks_passed": true,
+  "problems": []
+ },
+ {
+  "input": {
+   "movie_name": "The Gallows",
+   "release_date": "2015-07-10",
+   "genres": [
+    "Horror",
+    "Thriller"
+   ],
+   "metrics": {
+    "buzz_score": 31.9,
+    "buzz_rank": 167.0,
+    "trailer_views": 659772.0,
+    "likes_per_1k_views": 4.31,
+    "comments_per_1k_views": 0.92,
+    "star_power": 0.0,
+    "is_holiday_release": 0.0,
+    "model_hit_probability": 0.69
+   },
+   "benchmarks": {
+    "n_titles": 231,
+    "median_buzz": 50.6,
+    "median_likes_per_1k": 2.77,
+    "median_star_power": 2.1
+   },
+   "n_titles_in_dataset": 231
+  },
+  "output": {
+   "headline": "The Gallows: low early buzz",
+   "summary": "The Gallows shows low online buzz relative to the 231 titles in this dataset. Trailer engagement and cast signals are summarised below; treat them as indicators for further investigation, not as a performance forecast.",
+   "signals": [
+    "Buzz score 31.9 vs dataset median 50.6 (rank 167 of 231).",
+    "4.31 likes per 1k trailer views, above the median of 2.77.",
+    "659,772 trailer views."
+   ],
+   "risks": [
+    "Cast star_power 0.0 is below the median of 2.1.",
+    "Model hit probability 0.69 is only a weak signal (small sample; see model report)."
+   ],
+   "confidence": "high"
+  },
+  "provider": "mock",
+  "checks_passed": true,
+  "problems": []
+ }
+]

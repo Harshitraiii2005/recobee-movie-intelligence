@@ -1,0 +1,9 @@
+{
+  "last_run": "2026-12-01T17:37:46+00:00",
+  "rows": 231,
+  "source_versions": {
+    "csm": "csm_2026-12-01_3961bde2.csv",
+    "tmdb_movies": "tmdb_movies_2026-12-01_1e0584a8.csv",
+    "tmdb_credits": "tmdb_credits_2026-12-01_9d005059.csv"
+  }
+}

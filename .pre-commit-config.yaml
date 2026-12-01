@@ -1,0 +1,30 @@
+# Git hooks, the same checks as CI plus a secret scan, run on every commit.
+# Setup: pip install -r requirements-dev.txt && pre-commit install      Manual run: pre-commit run --all-files
+# Generated outputs (data, reports, models, images) are excluded so the hooks never rewrite pipeline artefacts.
+exclude: ^(data/|reports/|models/|docs/screenshots/|architecture/.*\.png$|cloud/aws/lambda_processor/buzz_reference\.json$|notebooks/)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-merge-conflict
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.109.5
+    hooks:
+      - id: terraform_fmt
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: ["--baseline", ".secrets.baseline"]
+        exclude: \.terraform\.lock\.hcl$ # provider checksums, high-entropy by design

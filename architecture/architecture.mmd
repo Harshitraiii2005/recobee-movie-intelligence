@@ -1,0 +1,93 @@
+---
+config:
+  layout: elk
+  theme: base
+  flowchart:
+    curve: basis
+    useMaxWidth: false
+    wrappingWidth: 230
+    nodeSpacing: 30
+    rankSpacing: 45
+  themeVariables:
+    fontSize: 16px
+    fontFamily: "Arial, Helvetica, sans-serif"
+    clusterBkg: "#fbfbfc"
+    clusterBorder: "#aab2bd"
+    lineColor: "#4a5361"
+    edgeLabelBackground: "#ffffff"
+---
+flowchart LR
+%% Full production workflow on one page, left to right in swimlanes (diagram as code). Render:
+%%   npx -p @mermaid-js/mermaid-cli mmdc -i architecture/architecture.mmd -o architecture/architecture.png -s 2 -b white
+%% Circled numbers 1-8 on the arrows are the data-flow steps described in README section 9.
+%% Green = deployed by Terraform; blue = implemented and runs locally / in CI, not deployed; grey dashed = designed only.
+  classDef deployed fill:#d8f0df,stroke:#2d7a4b,stroke-width:2.5px,color:#0d2b17;
+  classDef local fill:#dde9f7,stroke:#3a6ea5,stroke-width:1.5px,color:#0d1f33;
+  classDef designed fill:#f3f4f6,stroke:#7a869a,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2933;
+  classDef source fill:#fff7e0,stroke:#b7861f,color:#2b2005;
+
+  subgraph SOURCES["Sources (public, permitted)"]
+    CSM["UCI CSM dataset<br/>trailer + social stats"]:::source
+    TMDB["TMDB 5000<br/>metadata, cast"]:::source
+    API["TMDB / YouTube APIs<br/>optional, keys in Secrets Manager"]:::source
+  end
+
+  subgraph INGEST["Ingestion"]
+    SFN["Step Functions pipeline<br/>daily via EventBridge Scheduler<br/>pipeline.asl.json"]:::designed
+    ING["Lambda: ingest<br/>retries + sha256 watermark<br/>code: src/ingestion"]:::local
+  end
+
+  subgraph STORE["Storage: one S3 bucket, versioned + SSE"]
+    RAW[("raw/<br/>immutable raw zone")]:::deployed
+    OUT[("processed/ + rejects/<br/>lineage = input VersionId")]:::deployed
+    MODELS[("models/&lt;run-id&gt;/<br/>model, model_card.json, scores")]:::designed
+  end
+
+  subgraph PROCESS["Processing"]
+    PROC["Lambda: raw-processor<br/>validate + features<br/>idempotent by VersionId"]:::deployed
+    SM["SageMaker Processing<br/>weekly train, daily batch score<br/>code: train_entry.py"]:::local
+    LOAD["Lambda: mongo-upsert<br/>content-hash upserts<br/>code: src/database"]:::local
+  end
+
+  subgraph SERVE["Serving"]
+    MONGO[("MongoDB Atlas M0<br/>movies_raw, movie_features<br/>mongomock locally")]:::local
+    BR["Bedrock: Claude Haiku<br/>grounded summaries, 4 checks<br/>mock provider locally"]:::local
+    APP["Streamlit dashboard<br/>App Runner, Dockerfile"]:::local
+  end
+
+  subgraph OPS["Ops: security, monitoring, cost, delivery"]
+    IAM["IAM: least-privilege role<br/>prefix-scoped, no * resources"]:::deployed
+    DLQ["SQS dead-letter queue<br/>after 2 async retries"]:::deployed
+    ALARM["CloudWatch Logs + 2 alarms<br/>Errors > 0, DLQ depth > 0<br/>→ SNS email"]:::deployed
+    BUD["AWS Budget USD 5/month<br/>emails at 20% and 80%"]:::deployed
+    SEC["Secrets Manager<br/>API keys, Mongo URI"]:::designed
+    CICD["GitHub Actions CI: ruff, pytest,<br/>terraform validate + test, checkov<br/>OIDC deploy workflow: opt-in"]:::local
+  end
+
+  subgraph LEGEND["Legend"]
+    L1["Deployed by Terraform<br/>infra/terraform"]:::deployed
+    L2["Implemented, runs locally / in CI<br/>not deployed to AWS"]:::local
+    L3["Designed only"]:::designed
+  end
+
+  CSM --> ING
+  TMDB --> ING
+  API -.-> ING
+  SFN -->|"① daily run"| ING
+  ING -->|"② new versions"| RAW
+  RAW ==>|"③ raw/*.csv event"| PROC
+  PROC ==>|"④ clean rows + rejects"| OUT
+  OUT -->|"⑤ features"| SM
+  SM -->|"⑤ model + scores"| MODELS
+  OUT -->|"⑥ changed titles"| LOAD
+  MODELS -->|"⑥ scores"| LOAD
+  LOAD --> MONGO
+  MONGO -->|"⑦ changed titles"| BR
+  BR -->|"⑦ summaries"| MONGO
+  MONGO -->|"⑧ reads"| APP
+  PROC -. "failure path" .-> DLQ
+  PROC -. "JSON logs" .-> ALARM
+  SEC -.-> ING
+  APP ~~~ IAM
+  APP ~~~ CICD
+  L3 ~~~ ING
