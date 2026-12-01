@@ -14,7 +14,7 @@ pipeline (S3 → Lambda → S3) is defined in Terraform for a real AWS deploymen
 | C. Features + EDA | `src/features/build.py`, `src/eda/run_eda.py`, `reports/insights.md`, `reports/figures/` | ✅ |
 | D. Classical ML | `src/models/train.py`, `reports/model_report.json` | ✅ |
 | E. LLM summaries | `src/llm/`, `reports/llm_samples/` | ✅ mock provider runs offline; Bedrock provider implemented, not run (no Bedrock access in my account) |
-| F. Dashboard | `dashboard/app.py`, `docs/screenshots/` | ✅ |
+| F. Dashboard | `dashboard/app.py`, `docs/screenshots/`, live at [https://recobee-movie-intelligence-1.streamlit.app/](https://recobee-movie-intelligence-1.streamlit.app/) | ✅ |
 | G. Cloud | `infra/terraform/`, `cloud/aws/`, `architecture/`, `.github/workflows/` | ✅ S3→Lambda→S3 slice **deployed with Terraform and tested live** (1 Dec 2026, ap-southeast-2): 18 resources including alarms, SNS and a budget; evidence in [`cloud/aws/evidence/`](cloud/aws/evidence/README.md). Step Functions designed; SageMaker and Bedrock runnable stubs, not run |
 
 ---
@@ -197,7 +197,9 @@ against the base ranking, and at least 9 of the top 10 stay in the top 10); see 
 
 ## 8. Dashboard (Part F)
 
-`streamlit run dashboard/app.py`. Screenshots are in `docs/screenshots/`.
+**Live app: [https://recobee-movie-intelligence-1.streamlit.app/](https://recobee-movie-intelligence-1.streamlit.app/)** (Streamlit Community Cloud, free tier, deployed from this repository's `main` branch; it reads the
+committed processed data and uses the mock LLM, so it needs no secrets. If it has gone to sleep, click *"Yes, get this app back up"* and
+wait about a minute). Locally: `streamlit run dashboard/app.py`. Screenshots are in `docs/screenshots/`.
 
 - **Filters:** genre, language, release month, and an "include titles without metadata" toggle. KPIs show the titles in view, median buzz,
   median likes per 1k views and hit rate.
@@ -259,7 +261,7 @@ Failure path (**deployed**): a Lambda error → 2 async retries (max event age 1
 | Full local pipeline, validation logs, upserts, 10 tests + 3 Terraform tests | Without `MONGO_URI` the pipeline falls back to in-memory `mongomock` (the Atlas run is verified, see §4) | ID-based joins (IMDb/TMDB IDs) to recover the 48 unmatched titles |
 | 6 charts, 7 insights, buzz weight-sensitivity check, model with baselines, explainability and a model card | LLM uses the deterministic mock provider (Bedrock code path implemented, not executed) | Dated pre-release trailer snapshots through the YouTube API adapter |
 | Grounded LLM with 4 checks and a fallback | Step Functions designed; SageMaker entry point and Bedrock smoke test runnable but not run in AWS | Genre/budget-normalised buzz and calibration |
-| Dashboard with 4 views, Dockerfile (non-root, health check) | Dashboard not hosted (no public URL); `deploy.yml` (OIDC) written and linted, not run | Lambda alias (`live`) for one-step rollbacks; remote Terraform state |
+| Dashboard with 4 views, Dockerfile (non-root, health check) | Dashboard hosted on Streamlit Community Cloud ([live](https://recobee-movie-intelligence-1.streamlit.app/)), not on AWS App Runner (App Runner has no free tier); `deploy.yml` (OIDC) written and linted, not run | Lambda alias (`live`) for one-step rollbacks; remote Terraform state |
 | AWS slice in Terraform (alarms, SNS, budget) with a bash fallback, shared smoke test, failure-path test; Lambda buzz on the full-data scale | Teardown after the review; the live failure-path run (`make tf-test-failure`) is optional and not yet run | Data-quality gate (for example, more than 5% rejects fails the run); RAG comparables for the summaries |
 
 ## 10a. Design trade-offs and review notes
