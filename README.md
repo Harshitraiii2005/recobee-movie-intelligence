@@ -246,7 +246,7 @@ Failure path (**deployed**): a Lambda error → 2 async retries (max event age 1
 | Data / model versioning | S3 versioning (+30-day expiry of old versions), lineage fields in every output, raw-file manifests with SHA-256; `models/model_card.json`, Lambda versions published on every change. |
 | Cost controls | Free tier only, arm64, 256 MB, 60 s, reserved concurrency 5, USD 5 budget at 20%/80%, `force_destroy` + `make tf-destroy`, teardown check in the checklist. |
 | Security scans | `checkov` 56 passed / 0 failed / 10 justified skips ([`infra/terraform/SECURITY_NOTES.md`](infra/terraform/SECURITY_NOTES.md)); `tflint` clean; gitleaks and detect-secrets clean. |
-| CI/CD | `.github/workflows/ci.yml`: ruff, offline pipeline, pytest, terraform fmt/validate/test, tflint, checkov, Docker build + health check. `deploy.yml`: manual, GitHub OIDC (no stored keys), opt-in (`infra/terraform/github_oidc.tf.example`). Both linted with actionlint; **not yet run on GitHub**. |
+| CI/CD | `.github/workflows/ci.yml`: ruff, offline pipeline, pytest, terraform fmt/validate/test, tflint, checkov, Docker build + health check. `deploy.yml`: manual, GitHub OIDC (no stored keys), opt-in (`infra/terraform/github_oidc.tf.example`). `ci.yml` passes on GitHub ([first run](https://github.com/Harshitraiii2005/recobee-movie-intelligence/actions/runs/46709736673): python, terraform and docker jobs green; checkov 56 passed / 0 failed). `deploy.yml` is linted, not run. |
 | Deployment instructions / teardown | [`docs/DEPLOY_CHECKLIST.md`](docs/DEPLOY_CHECKLIST.md) and [`infra/terraform/README.md`](infra/terraform/README.md). |
 | Orchestration, SageMaker, Bedrock, GCP | Step Functions ASL, the SageMaker entry point and the Bedrock smoke test, plus the GCP mapping and trade-off, in [`cloud/aws/README.md`](cloud/aws/README.md). |
 
@@ -257,7 +257,7 @@ Failure path (**deployed**): a Lambda error → 2 async retries (max event age 1
 | Full local pipeline, validation logs, upserts, 10 tests + 3 Terraform tests | Without `MONGO_URI` the pipeline falls back to in-memory `mongomock` (the Atlas run is verified, see §4) | ID-based joins (IMDb/TMDB IDs) to recover the 48 unmatched titles |
 | 6 charts, 7 insights, buzz weight-sensitivity check, model with baselines, explainability and a model card | LLM uses the deterministic mock provider (Bedrock code path implemented, not executed) | Dated pre-release trailer snapshots through the YouTube API adapter |
 | Grounded LLM with 4 checks and a fallback | Step Functions designed; SageMaker entry point and Bedrock smoke test runnable but not run in AWS | Genre/budget-normalised buzz and calibration |
-| Dashboard with 4 views, Dockerfile (non-root, health check) | Dashboard not hosted (no public URL); CI workflows written and linted, not yet run on GitHub | Lambda alias (`live`) for one-step rollbacks; remote Terraform state |
+| Dashboard with 4 views, Dockerfile (non-root, health check) | Dashboard not hosted (no public URL); `deploy.yml` (OIDC) written and linted, not run | Lambda alias (`live`) for one-step rollbacks; remote Terraform state |
 | AWS slice in Terraform (alarms, SNS, budget) with a bash fallback, shared smoke test, failure-path test; Lambda buzz on the full-data scale | Live AWS run and evidence pending ([`docs/DEPLOY_CHECKLIST.md`](docs/DEPLOY_CHECKLIST.md)) | Data-quality gate (for example, more than 5% rejects fails the run); RAG comparables for the summaries |
 
 ## 10a. Design trade-offs and review notes

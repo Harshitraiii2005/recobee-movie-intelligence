@@ -112,7 +112,7 @@ and `terraform test` (3 passed, mocked AWS provider).
 | Deployment instructions | `docs/DEPLOY_CHECKLIST.md`, `infra/terraform/README.md`, `cloud/aws/README.md` | Commands dry-run with `make -n`; scripts pass `bash -n` + shellcheck | ✅ |
 | Logs or screenshots as evidence | `cloud/aws/evidence/` (written only by the scripts), `docs/screenshots/aws_*.png` | Not yet produced | ⚠️ *(pending live run)* |
 | Teardown / cleanup guide | `make tf-destroy`, `teardown.sh`, tag-based check in the checklist §7 | `force_destroy` asserted in `terraform test` | ✅ (execution *pending the live run*) |
-| CI/CD (asked for in phase 2) | `.github/workflows/ci.yml`, `deploy.yml`, `github_oidc.tf.example`, `.pre-commit-config.yaml` | actionlint clean; all 7 pre-commit hooks pass (in a throwaway git copy); OIDC example passes validate, tflint, checkov. **Never run on GitHub** | ⚠️ |
+| CI/CD (asked for in phase 2) | `.github/workflows/ci.yml`, `deploy.yml`, `github_oidc.tf.example`, `.pre-commit-config.yaml` | actionlint clean; all 7 pre-commit hooks pass (in a throwaway git copy); OIDC example passes validate, tflint, checkov. `ci.yml` green on GitHub on the first run ([run](https://github.com/Harshitraiii2005/recobee-movie-intelligence/actions/runs/46709736673): ruff, pipeline, 10 tests, terraform fmt/validate/test, tflint, checkov 56/0, Docker build + health check). `deploy.yml` not run (needs remote state + OIDC role) | ✅ |
 
 ## Submission checklist
 
@@ -172,9 +172,8 @@ and `terraform test` (3 passed, mocked AWS provider).
    every other region fails with "explicit deny in a service control policy" from an AWS-managed organization. The slice is now planned
    there (`terraform plan` on the real account: 18 to add). Until the run and its evidence are in, Part G's headline item is ⚠️.
 2. ~~MongoDB on a real server~~: closed on 1 Dec 2026 with Atlas M0 (see Part B).
-3. **CI has never run on GitHub** (there is no repository yet). Lint-level checks pass, but the action major tags (`checkout@v7` and so on)
-   and the Docker job are only proven by the first real run.
-4. **The Docker image was not built locally** (Docker daemon not running). The image's file set was exercised with Streamlit `AppTest`. LocalStack was skipped for the same reason.
+3. ~~CI has never run on GitHub~~: closed on 1 Dec 2026, the first run passed ([run](https://github.com/Harshitraiii2005/recobee-movie-intelligence/actions/runs/46709736673)).
+4. **The Docker image was not built locally** (Docker daemon not running). CI builds it and the health check passes on GitHub. LocalStack was skipped because it needs Docker.
 5. **Bedrock was never invoked, no SageMaker job was launched (cost), and Step Functions is not deployed.** These are designs and runnable stubs.
 6. **No public dashboard URL.**
 7. **Data limits are unchanged:** 48 titles have no TMDB match (an ID-based join is the fix), the trailer snapshot timing is unknown, and gross is domestic only.
