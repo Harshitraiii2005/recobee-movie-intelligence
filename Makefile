@@ -37,6 +37,6 @@ docker-run:   docker-build ; docker run --rm -p 8501:8501 recobee-dashboard
 
 # ---- Submission zip, one folder above the repo. Leaves out local state, caches, secrets and tfvars (your email).
 ZIP = ../recobee-movie-intelligence-HarshitRai.zip
-zip: ; rm -f $(ZIP) && cd .. && zip -qr $(notdir $(ZIP)) $(notdir $(CURDIR)) -x '*/.venv/*' '*/.terraform/*' '*.tfstate*' \
+zip: ; rm -f $(ZIP) && cd .. && zip -qr $(notdir $(ZIP)) $(notdir $(CURDIR)) -x '*/.git/*' '*/.venv/*' '*/.terraform/*' '*.tfstate*' \
         '*/.env' '*.tfvars' '*/tfplan' '*/__pycache__/*' '*/.pytest_cache/*' '*/.ruff_cache/*' '*/infra/terraform/build/*' '*.DS_Store' \
         && ls -lh $(notdir $(ZIP))
