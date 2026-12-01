@@ -1,0 +1,3 @@
+{"row": 42, "movie": "Broken Row Example", "field": "budget", "value": "abc", "reason": "malformed number", "action": "set null"}
+{"row": 42, "movie": "Broken Row Example", "field": "trailer_views", "value": -5.0, "reason": "negative", "action": "set null"}
+{"row": 43, "reason": "missing movie_name", "action": "dropped"}

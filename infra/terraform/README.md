@@ -68,4 +68,6 @@ inline and in [`SECURITY_NOTES.md`](SECURITY_NOTES.md).
 | `BucketAlreadyOwnedByYou`, `EntityAlreadyExists`, `ResourceConflictException` | The bash deployment is still up. Run `make teardown` first (same resource names), then `make tf-apply`. |
 | `UnreservedConcurrentExecution below its minimum value` | Set `reserved_concurrency = -1` (see above). |
 | No alarm emails | Click the confirmation link AWS sent to `alert_email`. The subscription shows "PendingConfirmation" until then. |
+| `explicit deny in a service control policy` on every regional call | The account (new sign-up flow, AWS Builder ID) is pinned to its project home region. Probe it read-only with `aws lambda list-functions --region <r>` and set `region` in `terraform.tfvars` (the live run used `ap-southeast-2`). |
+| The first `make tf-test` right after `apply` gets no output | S3 can take about a minute to start delivering events to a brand-new notification. Run `make tf-test` again (this happened in the live run). |
 | `make tf-test` waits 90 s and fails | `aws logs tail /aws/lambda/recobee-raw-processor --since 10m`. The usual cause is a missing trigger (check the bucket's *Event notifications*). |

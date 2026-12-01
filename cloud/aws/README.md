@@ -3,7 +3,7 @@
 **Two ways to deploy the same slice.** The primary path is Terraform in [`infra/terraform/`](../../infra/terraform/README.md), which also
 adds two CloudWatch alarms and an SNS email topic. `deploy.sh` / `teardown.sh` (bash + AWS CLI) are kept as a **no-Terraform fallback**.
 Both run the same end-to-end check, `smoke_test.sh`. Step-by-step run, screenshots and teardown proof: [`docs/DEPLOY_CHECKLIST.md`](../../docs/DEPLOY_CHECKLIST.md).
-Status: the live run and its evidence are pending (see the main README §9); `evidence/` is filled only by the scripts.
+Status: deployed and tested live on 1 Dec 2026 in ap-southeast-2, the account's home region ([`evidence/`](evidence/README.md), written by the scripts).
 
 **What it does.** When a raw CSV lands in `s3://<bucket>/raw/csm/`, S3 triggers the `recobee-raw-processor` Lambda. The Lambda
 validates every row (same rules as the local pipeline) and computes the engagement and buzz features. It writes

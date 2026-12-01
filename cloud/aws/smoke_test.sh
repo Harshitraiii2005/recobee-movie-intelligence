@@ -38,10 +38,6 @@ if [ "$MODE" = happy ]; then
   python3 -c "import json;d=json.load(open('evidence/processed_output.json'));print(json.dumps(d['meta'],indent=1));print('first record:',json.dumps(d['records'][0])[:400])"
   aws s3 ls "s3://${BUCKET}" --recursive | tee evidence/s3_listing.txt
 
-  echo "== recent Lambda logs"
-  sleep 5  # CloudWatch Logs ingestion lag
-  aws logs tail "/aws/lambda/${FUNCTION}" --since 10m --format short | tee evidence/lambda_logs.txt
-
   echo "== idempotency: re-invoking with the same S3 event must log 'already processed' and return 'skipped'"
   VID="$(aws s3api head-object --bucket "$BUCKET" --key "$KEY" --query VersionId --output text)"
   printf '{"Records":[{"s3":{"bucket":{"name":"%s"},"object":{"key":"%s","versionId":"%s"}}}]}' "$BUCKET" "$KEY" "$VID" > evidence/reinvoke_event.json
@@ -49,6 +45,10 @@ if [ "$MODE" = happy ]; then
     --payload file://evidence/reinvoke_event.json evidence/reinvoke_response.json >/dev/null
   cat evidence/reinvoke_response.json; echo
   grep -q '"skipped"' evidence/reinvoke_response.json || { echo "FAIL: re-invoke was not skipped"; exit 1; }
+
+  echo "== Lambda logs (both the 'processed' and the 'already processed, skipping' lines)"
+  sleep 5  # CloudWatch Logs ingestion lag
+  aws logs tail "/aws/lambda/${FUNCTION}" --since 10m --format short | tee evidence/lambda_logs.txt
   echo "== PASS: S3 -> Lambda -> S3 works and re-delivery is a no-op. Evidence in cloud/aws/evidence/"
   exit 0
 fi

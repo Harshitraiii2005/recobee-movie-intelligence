@@ -1,0 +1,9 @@
+2026-12-01T18:16:29 INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:ap-southeast-2::runtime:528a1f62ceab48183d548f944f99fe9d473db6131852b6f56d94482c6f07c61d
+2026-12-01T18:16:29 START RequestId: 1c3457e5-6467-4b27-a783-94ebecfbfb2f Version: $LATEST
+2026-12-01T18:16:32 {"level": "INFO", "msg": "processed", "ts": "2026-12-01T18:16:32.706007+00:00", "source_bucket": "recobee-movie-intel-<account-id>-ap-southeast-2", "source_key": "raw/csm/csm_sample_40_20261201T181626Z.csv", "source_version": "KBKtszP49yT464EQCIH8J4knZv9Nl64I", "etag": "0fa87298c0a3e8d03f7657021865ddfa", "processed_at": "2026-12-01T18:16:32.616864+00:00", "rows_in": 42, "rows_out": 41, "rejects": 3, "buzz_scale": "reference", "processor": "recobee-raw-processor", "processor_version": "$LATEST", "output": "processed/csm/csm_sample_40_20261201T181626Z__KBKtszP49yT464EQ.json", "rejects_key": "rejects/csm/csm_sample_40_20261201T181626Z__KBKtszP49yT464EQ.jsonl", "duration_ms": 3095}
+2026-12-01T18:16:32 END RequestId: 1c3457e5-6467-4b27-a783-94ebecfbfb2f
+2026-12-01T18:16:32 REPORT RequestId: 1c3457e5-6467-4b27-a783-94ebecfbfb2f	Duration: 3097.82 ms	Billed Duration: 3194 ms	Memory Size: 256 MB	Max Memory Used: 95 MB	Init Duration: 95.83 ms
+2026-12-01T18:16:52 START RequestId: c7f8f2cf-838e-4990-a911-d5e4c1e43f64 Version: $LATEST
+2026-12-01T18:16:52 {"level": "INFO", "msg": "already processed, skipping (idempotent)", "ts": "2026-12-01T18:16:52.293710+00:00", "input": "raw/csm/csm_sample_40_20261201T181626Z.csv", "output": "processed/csm/csm_sample_40_20261201T181626Z__KBKtszP49yT464EQ.json"}
+2026-12-01T18:16:52 END RequestId: c7f8f2cf-838e-4990-a911-d5e4c1e43f64
+2026-12-01T18:16:52 REPORT RequestId: c7f8f2cf-838e-4990-a911-d5e4c1e43f64	Duration: 235.02 ms	Billed Duration: 236 ms	Memory Size: 256 MB	Max Memory Used: 95 MB

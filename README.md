@@ -15,7 +15,7 @@ pipeline (S3 → Lambda → S3) is defined in Terraform for a real AWS deploymen
 | D. Classical ML | `src/models/train.py`, `reports/model_report.json` | ✅ |
 | E. LLM summaries | `src/llm/`, `reports/llm_samples/` | ✅ mock provider runs offline; Bedrock provider implemented, not run (no Bedrock access in my account) |
 | F. Dashboard | `dashboard/app.py`, `docs/screenshots/` | ✅ |
-| G. Cloud | `infra/terraform/`, `cloud/aws/`, `architecture/`, `.github/workflows/` | ⚠️ S3→Lambda→S3 slice with alarms, SNS and budget in Terraform, verified offline (validate, mocked `terraform test`, tflint, checkov); **live run and evidence pending** ([`docs/DEPLOY_CHECKLIST.md`](docs/DEPLOY_CHECKLIST.md)). Step Functions designed; SageMaker and Bedrock runnable stubs, not run |
+| G. Cloud | `infra/terraform/`, `cloud/aws/`, `architecture/`, `.github/workflows/` | ✅ S3→Lambda→S3 slice **deployed with Terraform and tested live** (1 Dec 2026, ap-southeast-2): 18 resources including alarms, SNS and a budget; evidence in [`cloud/aws/evidence/`](cloud/aws/evidence/README.md). Step Functions designed; SageMaker and Bedrock runnable stubs, not run |
 
 ---
 
@@ -211,11 +211,13 @@ against the base ranking, and at least 9 of the top 10 stay in the top 10); see 
 
 ## 9. Cloud (Part G)
 
-**Deployment status:** ⏳ *Terraform slice written and verified offline (fmt, validate, `terraform test` with a mocked provider,
-tflint, checkov) and planned against the real account (`terraform plan`: 18 to add). My new AWS account only permits its project home
-region, Sydney `ap-southeast-2` (every other region is refused by an AWS-managed service control policy), so the slice deploys there
-instead of Mumbai. The live run and its evidence are pending ([`docs/DEPLOY_CHECKLIST.md`](docs/DEPLOY_CHECKLIST.md)).* Nothing in
-`cloud/aws/evidence/` is written by hand.
+**Deployment status:** ✅ deployed and tested live on 1 Dec 2026 in Sydney (`ap-southeast-2`) with `make tf-apply` and `make tf-test`.
+An upload to `raw/` triggered the Lambda, which wrote `processed/` (41 clean rows, with lineage including the input `VersionId`) and
+`rejects/` (3 reasons) in about 3 s. Re-sending the same event returned `skipped`. Evidence: [`cloud/aws/evidence/`](cloud/aws/evidence/README.md)
+(account ID masked). Two account constraints shaped the run. The new account only permits its project home region, Sydney (every other
+region is refused by an AWS-managed service control policy). Its Lambda concurrency limit of 5 allows no reservation, so the live run uses
+`reserved_concurrency = -1`. The slice stays up until the review (about USD 0 per month) and is then removed with `make tf-destroy` and the
+teardown check.
 
 **Diagrams.** One page with AWS icons, readable at A4 landscape: [`architecture/architecture_aws_icons.png`](architecture/architecture_aws_icons.png)
 (source `architecture_aws_icons.py`). The same flow as Mermaid, which GitHub renders natively and is best on screen:
@@ -258,7 +260,7 @@ Failure path (**deployed**): a Lambda error → 2 async retries (max event age 1
 | 6 charts, 7 insights, buzz weight-sensitivity check, model with baselines, explainability and a model card | LLM uses the deterministic mock provider (Bedrock code path implemented, not executed) | Dated pre-release trailer snapshots through the YouTube API adapter |
 | Grounded LLM with 4 checks and a fallback | Step Functions designed; SageMaker entry point and Bedrock smoke test runnable but not run in AWS | Genre/budget-normalised buzz and calibration |
 | Dashboard with 4 views, Dockerfile (non-root, health check) | Dashboard not hosted (no public URL); `deploy.yml` (OIDC) written and linted, not run | Lambda alias (`live`) for one-step rollbacks; remote Terraform state |
-| AWS slice in Terraform (alarms, SNS, budget) with a bash fallback, shared smoke test, failure-path test; Lambda buzz on the full-data scale | Live AWS run and evidence pending ([`docs/DEPLOY_CHECKLIST.md`](docs/DEPLOY_CHECKLIST.md)) | Data-quality gate (for example, more than 5% rejects fails the run); RAG comparables for the summaries |
+| AWS slice in Terraform (alarms, SNS, budget) with a bash fallback, shared smoke test, failure-path test; Lambda buzz on the full-data scale | Teardown after the review; the live failure-path run (`make tf-test-failure`) is optional and not yet run | Data-quality gate (for example, more than 5% rejects fails the run); RAG comparables for the summaries |
 
 ## 10a. Design trade-offs and review notes
 

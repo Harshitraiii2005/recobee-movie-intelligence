@@ -28,10 +28,10 @@ flowchart TB
   INBOX["alert_email inbox"]:::ext
 
   subgraph TF["Created by Terraform (infra/terraform), every resource tagged project=recobee-assignment"]
-    RAW[("S3 recobee-movie-intel-&lt;account&gt;-ap-south-1<br/>raw/csm/*.csv<br/>versioned · SSE-S3 · public access blocked<br/>old versions expire after 30 days")]:::res
+    RAW[("S3 recobee-movie-intel-&lt;account&gt;-&lt;region&gt;<br/>(live run: ap-southeast-2)<br/>raw/csm/*.csv<br/>versioned · SSE-S3 · public access blocked<br/>old versions expire after 30 days")]:::res
     NOTIF["Bucket notification<br/>ObjectCreated · prefix raw/ · suffix .csv"]:::res
     ROLE["IAM role + least-privilege inline policy<br/>read raw/ · write processed/ rejects/<br/>own log group + DLQ only"]:::res
-    FN["Lambda recobee-raw-processor<br/>python3.12 · arm64 · 256 MB · 60 s<br/>reserved concurrency 5 · versions published"]:::res
+    FN["Lambda recobee-raw-processor<br/>python3.12 · arm64 · 256 MB · 60 s<br/>reserved concurrency 5 by default (-1 live)<br/>versions published"]:::res
     PROCESSED[("processed/csm/&lt;file&gt;__&lt;version&gt;.json<br/>clean rows + features + lineage")]:::res
     REJECTS[("rejects/csm/&lt;file&gt;__&lt;version&gt;.jsonl<br/>row-level reasons")]:::res
     LOGS["CloudWatch log group<br/>/aws/lambda/recobee-raw-processor<br/>14 days · one JSON line per event"]:::res

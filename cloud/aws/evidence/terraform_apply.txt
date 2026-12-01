@@ -1,0 +1,26 @@
+aws_lambda_function.processor: Destroying... [id=recobee-raw-processor]
+aws_lambda_function.processor: Destruction complete after 2s
+aws_lambda_function.processor: Creating...
+aws_lambda_function.processor: Creation complete after 8s [id=recobee-raw-processor]
+aws_lambda_function_event_invoke_config.processor: Creating...
+aws_lambda_permission.s3_invoke: Creating...
+aws_cloudwatch_metric_alarm.lambda_errors: Creating...
+aws_lambda_permission.s3_invoke: Creation complete after 1s [id=s3-invoke]
+aws_s3_bucket_notification.raw_csv: Creating...
+aws_lambda_function_event_invoke_config.processor: Creation complete after 1s [id=recobee-raw-processor]
+aws_cloudwatch_metric_alarm.lambda_errors: Creation complete after 3s [id=recobee-raw-processor-errors]
+aws_s3_bucket_notification.raw_csv: Creation complete after 2s [id=recobee-movie-intel-<account-id>-ap-southeast-2]
+
+Apply complete! Resources: 5 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+alerts_topic_arn = "arn:aws:sns:ap-southeast-2:<account-id>:recobee-alerts"
+bucket_name = "recobee-movie-intel-<account-id>-ap-southeast-2"
+dlq_url = "https://sqs.ap-southeast-2.amazonaws.com/<account-id>/recobee-raw-processor-dlq"
+function_arn = "arn:aws:lambda:ap-southeast-2:<account-id>:function:recobee-raw-processor"
+function_name = "recobee-raw-processor"
+function_version = "2"
+log_group = "/aws/lambda/recobee-raw-processor"
+region = "ap-southeast-2"
+test_command = "aws s3 cp cloud/aws/sample_data/csm_sample_40.csv s3://recobee-movie-intel-<account-id>-ap-southeast-2/raw/csm/csm_sample_40_manual.csv && aws logs tail /aws/lambda/recobee-raw-processor --since 5m --follow"
